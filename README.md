@@ -20,7 +20,7 @@ When setting up a JSON API, you'll have all kinds of different types of calls an
 <table>
 <tr><th>Type</td><th>Description</th><th>Required Keys</th><th>Optional Keys</td></tr>
 <tr><td>success</td><td>All went well, and (usually) some data was returned.</td><td>status, data</td><td></td></tr>
-<tr><td>failure</td><td>There was a problem with the data submitted, or some pre-condition of the API call wasn't satisfied.</td><td>status, data</td><td></td></tr>
+<tr><td>failure</td><td>There was a problem with the data submitted, or some pre-condition of the API call wasn't satisfied.</td><td>status, message, data</td><td></td></tr>
 <tr><td>error</td><td>An error occurred in processing the request, i.e. an exception was thrown.</td><td>status, message</td><td>code, data</td></tr>
 </table>
 
@@ -60,17 +60,19 @@ Required keys:
 * data: Acts as the wrapper for any data returned by the API call. If the call returns no data (as in the last example), data should be set to null.
 
 ### Failure ### 
-When an API call is rejected due to invalid data or call conditions, the JSend object's data key contains an object explaining what went wrong, typically a hash of validation errors. For example:
+When an API call is rejected due to invalid data or call conditions, the JSend object's message key explains what went wrong and the data key contains an object with the details, typically a hash of validation errors. For example:
 #### POST /posts.json (with data body: "Trying to create a blog post"): ####
 ```
 {
     "status" : "failure",
+    "message" : "Validation failed",
     "data" : { "title" : "A title is required" }
 }
 ```
 Required keys:
 
 * status: Should always be set to "failure".
+* message: A meaningful, end-user-readable message explaining why the request failed.
 * data: Again, provides the wrapper for the details of why the request failed. If the reasons for failure correspond to POST values, the response object's keys SHOULD correspond to those POST values.
 
 ### Error ### 
